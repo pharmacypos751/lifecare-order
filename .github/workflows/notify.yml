@@ -1,0 +1,14 @@
+name: Notify
+on:
+  push:
+    branches: [main]
+    paths: ['p*.jpg']
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl --fail-with-body https://api.onesignal.com/notifications \
+          -H "Authorization: Key ${{ secrets.ONESIGNAL_KEY }}" \
+          -H "Content-Type: application/json" \
+          -d '{"app_id":"d290fa32-f5ea-4286-8420-8d5cb964a6b1","target_channel":"push","included_segments":["Total Subscriptions"],"headings":{"en":"Lifecare"},"contents":{"en":"Nayi cheez aa gayi hai!"}}'
